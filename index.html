@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UniShare — Lightning Fast Wireless File Sharing</title>
+  <meta name="description" content="UniShare lets you share files between any devices at blazing speed — phone to desktop, desktop to phone, wirelessly. Free, private, no install needed." />
+  <meta name="keywords" content="file sharing, wireless, p2p, webrtc, fast, free, phone to desktop" />
+  <meta property="og:title" content="UniShare — Lightning Fast Wireless File Sharing" />
+  <meta property="og:description" content="Share files wirelessly at full network speed. No cables. No installs. No limits." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+</head>
+<body>
+
+  <!-- Aurora Background -->
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora-blob aurora-blob--1"></div>
+    <div class="aurora-blob aurora-blob--2"></div>
+    <div class="aurora-blob aurora-blob--3"></div>
+  </div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="main-nav" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="/" class="nav__logo" id="nav-logo" aria-label="UniShare Home">
+          <div class="nav__logo-icon" aria-hidden="true">⚡</div>
+          <span class="nav__logo-text">Uni<span>Share</span></span>
+          <span class="nav__badge">FREE</span>
+        </a>
+        <a href="room.html" class="btn btn--primary" id="nav-cta" aria-label="Start sharing files now">
+          Start Sharing
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="container">
+      <div class="hero__content">
+
+        <div class="hero__eyebrow" role="status">
+          <span class="hero__eyebrow-dot" aria-hidden="true"></span>
+          WebRTC P2P • Always Free • No Sign-up
+        </div>
+
+        <h1 class="hero__title" id="hero-heading">
+          <span class="line">Share Files at</span>
+          <span class="line highlight">Lightning Speed</span>
+          <span class="line">Wirelessly ⚡</span>
+        </h1>
+
+        <p class="hero__subtitle">
+          Transfer files between any devices — phone to desktop, desktop to phone —
+          at full local network speed. No cables. No installs. No servers.
+          Just scan a QR code and go.
+        </p>
+
+        <div class="hero__actions">
+          <a href="room.html?mode=send" class="btn btn--primary btn--lg" id="hero-send-btn" aria-label="Send files now">
+            <span aria-hidden="true">📤</span>
+            Send Files
+          </a>
+          <a href="room.html?mode=receive" class="btn btn--ghost btn--lg" id="hero-receive-btn" aria-label="Receive files from another device">
+            <span aria-hidden="true">📥</span>
+            Receive Files
+          </a>
+        </div>
+
+        <div class="hero__stats" role="group" aria-label="UniShare statistics">
+          <div class="hero__stat">
+            <div class="hero__stat-value" id="stat-speed">100<span style="font-size:1rem">+</span></div>
+            <div class="hero__stat-label">MB/s Speed</div>
+          </div>
+          <div class="hero__stat-divider" aria-hidden="true"></div>
+          <div class="hero__stat">
+            <div class="hero__stat-value" id="stat-platforms">Any</div>
+            <div class="hero__stat-label">Device Type</div>
+          </div>
+          <div class="hero__stat-divider" aria-hidden="true"></div>
+          <div class="hero__stat">
+            <div class="hero__stat-value" id="stat-price">$0</div>
+            <div class="hero__stat-label">Always Free</div>
+          </div>
+          <div class="hero__stat-divider" aria-hidden="true"></div>
+          <div class="hero__stat">
+            <div class="hero__stat-value" id="stat-privacy">E2E</div>
+            <div class="hero__stat-label">Encrypted</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="scroll-indicator" aria-hidden="true">
+      <div class="scroll-mouse">
+        <div class="scroll-wheel"></div>
+      </div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section" id="features" aria-labelledby="features-heading">
+    <div class="container">
+      <div class="section__header">
+        <div class="section__tag" aria-hidden="true">⚡ Features</div>
+        <h2 class="section__title" id="features-heading">Built for Pure Speed</h2>
+        <p class="section__sub">
+          Every decision optimized for the fastest possible file transfer
+          between any two devices on the planet.
+        </p>
+      </div>
+
+      <div class="features-grid" role="list">
+
+        <article class="feature-card" role="listitem">
+          <div class="feature-card__icon feature-card__icon--indigo" aria-hidden="true">🔗</div>
+          <h3 class="feature-card__title">True Peer-to-Peer</h3>
+          <p class="feature-card__desc">
+            Files travel directly between your devices using WebRTC DataChannels.
+            No server bottleneck. Full local network speed — up to 1 Gbps on Ethernet.
+          </p>
+        </article>
+
+        <article class="feature-card" role="listitem">
+          <div class="feature-card__icon feature-card__icon--cyan" aria-hidden="true">📱</div>
+          <h3 class="feature-card__title">Any Device, Any OS</h3>
+          <p class="feature-card__desc">
+            Works on iPhone, Android, Windows, macOS, Linux — any device with a browser.
+            No app install, no plugins, nothing to download.
+          </p>
+        </article>
+
+        <article class="feature-card" role="listitem">
+          <div class="feature-card__icon feature-card__icon--violet" aria-hidden="true">🔐</div>
+          <h3 class="feature-card__title">End-to-End Encrypted</h3>
+          <p class="feature-card__desc">
+            WebRTC uses DTLS-SRTP encryption by default. Your files are encrypted
+            in transit and never stored on any server. 100% private.
+          </p>
+        </article>
+
+        <article class="feature-card" role="listitem">
+          <div class="feature-card__icon feature-card__icon--emerald" aria-hidden="true">📷</div>
+          <h3 class="feature-card__title">QR Code Pairing</h3>
+          <p class="feature-card__desc">
+            Scan a QR code with your phone camera to instantly join the transfer room.
+            No typing, no friction — connected in under 3 seconds.
+          </p>
+        </article>
+
+        <article class="feature-card" role="listitem">
+          <div class="feature-card__icon feature-card__icon--amber" aria-hidden="true">📦</div>
+          <h3 class="feature-card__title">Multi-File & Any Size</h3>
+          <p class="feature-card__desc">
+            Send multiple files at once. No file size limit — chunked streaming
+            handles everything from a 1KB text file to a 50GB video.
+          </p>
+        </article>
+
+        <article class="feature-card" role="listitem">
+          <div class="feature-card__icon feature-card__icon--rose" aria-hidden="true">⚡</div>
+          <h3 class="feature-card__title">Live Speed Meter</h3>
+          <p class="feature-card__desc">
+            Watch your files fly in real-time. Live MB/s speed indicator,
+            progress bars, and ETA so you always know exactly where you stand.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="section" id="how-it-works" aria-labelledby="how-heading">
+    <div class="container">
+      <div class="section__header">
+        <div class="section__tag" aria-hidden="true">🚀 How It Works</div>
+        <h2 class="section__title" id="how-heading">Three Steps. That's It.</h2>
+        <p class="section__sub">
+          Sharing files has never been this simple. No accounts, no setup, just pure speed.
+        </p>
+      </div>
+
+      <div class="steps" role="list">
+        <div class="step" role="listitem">
+          <div class="step__number" aria-label="Step 1">1</div>
+          <h3 class="step__title">Open UniShare</h3>
+          <p class="step__desc">
+            Open UniShare on both devices. No downloads, no sign-ups — just click
+            "Send Files" on one and "Receive Files" on the other.
+          </p>
+        </div>
+
+        <div class="step" role="listitem">
+          <div class="step__number" aria-label="Step 2">2</div>
+          <h3 class="step__title">Scan or Type Code</h3>
+          <p class="step__desc">
+            Scan the QR code on the sender's screen with the receiver's camera,
+            or type the 6-character room code. Instant connection.
+          </p>
+        </div>
+
+        <div class="step" role="listitem">
+          <div class="step__number" aria-label="Step 3">3</div>
+          <h3 class="step__title">Files Fly Across</h3>
+          <p class="step__desc">
+            Drag & drop your files and watch them transfer at full WiFi or
+            LAN speed — directly between devices, no server in the middle.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compatibility Section -->
+  <section class="section" id="compatibility" aria-labelledby="compat-heading">
+    <div class="container">
+      <div class="section__header">
+        <div class="section__tag" aria-hidden="true">🌐 Compatibility</div>
+        <h2 class="section__title" id="compat-heading">Works Everywhere</h2>
+        <p class="section__sub">If it has a browser, UniShare works on it.</p>
+      </div>
+
+      <div class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px,1fr));" role="list">
+        <article class="feature-card" role="listitem" style="text-align:center; padding: var(--sp-8) var(--sp-5);">
+          <div style="font-size:3rem; margin-bottom:var(--sp-3);" aria-hidden="true">📱</div>
+          <h3 class="feature-card__title">iPhone / iOS</h3>
+          <p class="feature-card__desc">Safari, Chrome</p>
+        </article>
+        <article class="feature-card" role="listitem" style="text-align:center; padding: var(--sp-8) var(--sp-5);">
+          <div style="font-size:3rem; margin-bottom:var(--sp-3);" aria-hidden="true">🤖</div>
+          <h3 class="feature-card__title">Android</h3>
+          <p class="feature-card__desc">Chrome, Firefox</p>
+        </article>
+        <article class="feature-card" role="listitem" style="text-align:center; padding: var(--sp-8) var(--sp-5);">
+          <div style="font-size:3rem; margin-bottom:var(--sp-3);" aria-hidden="true">💻</div>
+          <h3 class="feature-card__title">Windows</h3>
+          <p class="feature-card__desc">Chrome, Edge, Firefox</p>
+        </article>
+        <article class="feature-card" role="listitem" style="text-align:center; padding: var(--sp-8) var(--sp-5);">
+          <div style="font-size:3rem; margin-bottom:var(--sp-3);" aria-hidden="true">🍎</div>
+          <h3 class="feature-card__title">macOS</h3>
+          <p class="feature-card__desc">Safari, Chrome, Firefox</p>
+        </article>
+        <article class="feature-card" role="listitem" style="text-align:center; padding: var(--sp-8) var(--sp-5);">
+          <div style="font-size:3rem; margin-bottom:var(--sp-3);" aria-hidden="true">🐧</div>
+          <h3 class="feature-card__title">Linux</h3>
+          <p class="feature-card__desc">Chrome, Firefox</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section" aria-labelledby="cta-heading">
+    <div class="container">
+      <div class="cta-card">
+        <div class="cta-card__content">
+          <h2 class="cta-card__title" id="cta-heading">
+            Ready to Share at<br /><span class="gradient-text">Warp Speed?</span>
+          </h2>
+          <p class="cta-card__sub">
+            Free forever. No registration. No limits. Start sharing in seconds.
+          </p>
+          <div style="display:flex; gap:var(--sp-4); justify-content:center; flex-wrap:wrap;">
+            <a href="room.html?mode=send" class="btn btn--primary btn--lg" id="cta-send-btn">
+              <span aria-hidden="true">🚀</span>
+              Send Files Now
+            </a>
+            <a href="room.html?mode=receive" class="btn btn--ghost btn--lg" id="cta-receive-btn">
+              <span aria-hidden="true">📥</span>
+              Receive Files
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">Uni<span>Share</span></div>
+        <p class="footer__copy">
+          Made with ❤️ by <strong>Jishan Habib</strong> &nbsp;•&nbsp; Free. Forever.
+        </p>
+        <nav class="footer__links" aria-label="Footer navigation">
+          <a href="#features" class="footer__link">Features</a>
+          <a href="#how-it-works" class="footer__link">How It Works</a>
+          <a href="room.html" class="footer__link">Start Sharing</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toast-container" role="alert" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

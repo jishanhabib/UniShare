@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UniShare — Transfer Room</title>
+  <meta name="description" content="UniShare transfer room — send and receive files wirelessly at full speed." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/room.css" />
+</head>
+<body class="room-page">
+
+  <!-- Aurora Background -->
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora-blob aurora-blob--1"></div>
+    <div class="aurora-blob aurora-blob--2"></div>
+    <div class="aurora-blob aurora-blob--3"></div>
+  </div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <nav class="room-nav" role="navigation" aria-label="Room navigation">
+    <div class="container">
+      <div class="room-nav__inner">
+        <a href="index.html" class="room-nav__logo" id="room-logo" aria-label="Back to UniShare home">
+          <div class="room-nav__logo-icon" aria-hidden="true">⚡</div>
+          Uni<span>Share</span>
+        </a>
+
+        <div class="room-nav__status status--waiting" id="connection-status" role="status" aria-live="polite">
+          <div class="room-nav__status-dot" aria-hidden="true"></div>
+          <span class="room-nav__status-text" id="status-text">Waiting for peer…</span>
+        </div>
+
+        <button class="btn btn--ghost" id="new-room-btn" aria-label="Start a new transfer room">
+          + New Room
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Room Content -->
+  <main class="room-main" id="room-main">
+    <div class="container" style="width:100%;">
+      <div class="room-grid" id="room-grid">
+
+        <!-- Left: Drop Zone + Transfer Queue -->
+        <div class="drop-zone-panel">
+
+          <!-- Drop Zone -->
+          <div class="drop-zone" id="drop-zone" role="region" aria-label="File drop zone" tabindex="0">
+            <!-- Waiting Overlay -->
+            <div class="waiting-overlay" id="waiting-overlay" aria-live="polite">
+              <div class="waiting-ring" aria-hidden="true"></div>
+              <div class="waiting-title">Waiting for peer to connect</div>
+              <p class="waiting-sub">
+                Share the room code or QR code with the other device.<br/>
+                The drop zone will unlock once connected.
+              </p>
+            </div>
+
+            <div class="drop-zone__icon" aria-hidden="true">📂</div>
+            <div class="drop-zone__title">Drop files here</div>
+            <p class="drop-zone__sub">
+              Drag & drop files or
+              <span class="drop-zone__browse" id="browse-link" role="button" tabindex="0" aria-label="Browse to select files">browse</span>
+              to select
+            </p>
+            <div class="drop-zone__formats" aria-label="Supported file types">
+              <span class="format-badge">Images</span>
+              <span class="format-badge">Videos</span>
+              <span class="format-badge">Documents</span>
+              <span class="format-badge">Archives</span>
+              <span class="format-badge">Any File</span>
+            </div>
+          </div>
+
+          <!-- Hidden file input -->
+          <input type="file" id="file-input" multiple aria-label="Select files to send" style="display:none;" />
+
+          <!-- Speed Meter (shown during transfer) -->
+          <div class="speed-meter" id="speed-meter" style="display:none;" role="status" aria-live="polite" aria-label="Transfer speed statistics">
+            <div class="speed-stat">
+              <div class="speed-stat__value" id="speed-value">0 MB/s</div>
+              <div class="speed-stat__label">Speed</div>
+            </div>
+            <div class="speed-divider" aria-hidden="true"></div>
+            <div class="speed-stat">
+              <div class="speed-stat__value" id="transferred-value">0 MB</div>
+              <div class="speed-stat__label">Transferred</div>
+            </div>
+            <div class="speed-divider" aria-hidden="true"></div>
+            <div class="speed-stat">
+              <div class="speed-stat__value" id="eta-value">—</div>
+              <div class="speed-stat__label">ETA</div>
+            </div>
+          </div>
+
+          <!-- Transfer Queue -->
+          <div class="transfer-queue" id="transfer-queue" aria-label="Transfer queue">
+            <div class="transfer-queue__header">
+              <span class="transfer-queue__title">Transfers</span>
+              <span class="transfer-queue__count" id="queue-count" aria-label="Number of transfers">0</span>
+            </div>
+            <div class="transfer-queue__list" id="queue-list" role="list">
+              <div class="empty-state" id="empty-state" aria-label="No transfers yet">
+                <div class="empty-state__icon" aria-hidden="true">📭</div>
+                <p>No transfers yet. Connect a peer and drop files to start.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right: Connection Panel -->
+        <div class="connection-panel" id="connection-panel">
+
+          <!-- Your Room Code -->
+          <div>
+            <div class="panel-title" aria-label="Your room code section">
+              <span aria-hidden="true">🔗</span> Your Room Code
+            </div>
+
+            <div class="room-code-display">
+              <div class="room-code-label">Share this code with the other device</div>
+              <div class="room-code-value" id="room-code" aria-label="Room code" aria-live="polite">------</div>
+              <div class="room-code-hint">Code expires when you leave this page</div>
+              <button class="btn-copy" id="copy-code-btn" aria-label="Copy room code to clipboard">
+                📋 Copy Code
+              </button>
+            </div>
+          </div>
+
+          <!-- QR Code -->
+          <div class="qr-wrapper" aria-label="QR code for mobile pairing">
+            <canvas id="qr-canvas" width="160" height="160" aria-label="QR code — scan with phone camera"></canvas>
+            <p class="qr-hint">📱 Scan with your phone camera</p>
+          </div>
+
+          <!-- Divider -->
+          <div class="or-divider" aria-hidden="true">OR JOIN A ROOM</div>
+
+          <!-- Join a Room -->
+          <div>
+            <div class="panel-title" aria-label="Join existing room section">
+              <span aria-hidden="true">🚪</span> Join Room
+            </div>
+            <div class="join-form" role="form" aria-label="Join room by code">
+              <input
+                type="text"
+                class="code-input"
+                id="join-input"
+                placeholder="Enter code"
+                maxlength="6"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="characters"
+                spellcheck="false"
+                aria-label="Enter 6-character room code"
+              />
+              <button class="btn btn--primary btn-join" id="join-btn" aria-label="Join room with entered code">
+                <span aria-hidden="true">🚀</span> Join Room
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast Container -->
+  <div id="toast-container" role="alert" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- External: QRCode.js -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <!-- External: Socket.IO client -->
+  <script src="/socket.io/socket.io.js"></script>
+
+  <!-- App Scripts -->
+  <script src="js/transfer.js"></script>
+  <script src="js/webrtc.js"></script>
+  <script src="js/room.js"></script>
+</body>
+</html>
