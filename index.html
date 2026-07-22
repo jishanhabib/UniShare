@@ -9,7 +9,7 @@
   <meta property="og:title" content="UniShare — Lightning Fast Wireless File Sharing" />
   <meta property="og:description" content="Share files wirelessly at full network speed. No cables. No installs. No limits." />
   <meta property="og:type" content="website" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="css/global.css" />
   <link rel="stylesheet" href="css/landing.css" />
 </head>
@@ -28,7 +28,7 @@
     <div class="container">
       <div class="nav__inner">
         <a href="/" class="nav__logo" id="nav-logo" aria-label="UniShare Home">
-          <div class="nav__logo-icon" aria-hidden="true">⚡</div>
+          <img src="assets/logo.svg" alt="UniShare Logo" style="width:36px; height:36px; border-radius:8px;" />
           <span class="nav__logo-text">Uni<span>Share</span></span>
           <span class="nav__badge">FREE</span>
         </a>
@@ -60,6 +60,11 @@
           at full local network speed. No cables. No installs. No servers.
           Just scan a QR code and go.
         </p>
+
+        <!-- P2P Transfer Visual Illustration -->
+        <div style="margin: 0 auto var(--sp-10); max-width: 720px; border-radius: var(--r-xl); overflow: hidden; border: var(--glass-border); box-shadow: var(--shadow-lg);">
+          <img src="assets/hero-illustration.svg" alt="Wireless P2P Phone to Desktop Transfer Illustration" style="width: 100%; height: auto; display: block;" />
+        </div>
 
         <div class="hero__actions">
           <a href="room.html?mode=send" class="btn btn--primary btn--lg" id="hero-send-btn" aria-label="Send files now">
